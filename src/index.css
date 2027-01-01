@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #06070B;
+  --color-surface: #0D1017;
+  --color-surface-elevated: #121722;
+  --color-cobalt: #3B82F6;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #06070B;
+  --surface: #0D1017;
+  --surface-2: #121722;
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --accent: #3B82F6;
+  --accent-cyan: #22D3EE;
+  --accent-violet: #8B5CF6;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: #F4F6FB;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Expressive typographic roles */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-editorial {
+  font-family: var(--font-serif);
+}
+.font-timecode {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animated gradient shimmer headline */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.headline-shimmer {
+  background: linear-gradient(
+    110deg,
+    #F8FAFC 0%,
+    #DBEAFE 26%,
+    #60A5FA 48%,
+    #C4B5FD 68%,
+    #F8FAFC 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 7.5s ease-in-out infinite;
+}
+
+/* Rotating neon cobalt/purple glowing rim aura around the studio emblem */
+@keyframes aura-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aura-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.025);
+  }
+}
+
+@keyframes logo-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.logo-aura-ring {
+  animation: aura-spin 8s linear infinite;
+  background: conic-gradient(
+    from 0deg,
+    #22D3EE 0deg,
+    #3B82F6 90deg,
+    #8B5CF6 180deg,
+    #E879F9 250deg,
+    transparent 305deg,
+    #22D3EE 360deg
+  );
+}
+
+.logo-aura-ring-outer {
+  animation: aura-spin-reverse 14s linear infinite;
+  background: conic-gradient(
+    from 180deg,
+    rgba(59, 130, 246, 0.75) 0deg,
+    transparent 110deg,
+    rgba(139, 92, 246, 0.85) 200deg,
+    rgba(34, 211, 238, 0.6) 290deg,
+    transparent 360deg
+  );
+}
+
+.logo-float {
+  animation: logo-float 5.5s ease-in-out infinite;
+}
+
+.logo-glow-pulse {
+  animation: logo-glow-pulse 4s ease-in-out infinite;
+}
+
+/* Ken Burns slow motion on still posters */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.ken-burns {
+  animation: ken-burns 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Rippling play button halo */
+@keyframes play-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.play-ripple::before,
+.play-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(96, 165, 250, 0.65);
+  pointer-events: none;
+  animation: play-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.play-ripple::after {
+  animation-delay: 1.2s;
+}
+
+/* Smooth horizontal marquee divider */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Drifting protection watermark inside modal player */
+@keyframes watermark-drift {
+  0% {
+    transform: translate3d(10%, 14%, 0);
+  }
+  25% {
+    transform: translate3d(62%, 22%, 0);
+  }
+  50% {
+    transform: translate3d(54%, 74%, 0);
+  }
+  75% {
+    transform: translate3d(12%, 68%, 0);
+  }
+  100% {
+    transform: translate3d(10%, 14%, 0);
+  }
+}
+
+.watermark-drift {
+  animation: watermark-drift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Staggered scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Custom sleek range input for protected video player */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #60A5FA;
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+}
+
+input[type="range"].studio-range::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: none;
+  background: #60A5FA;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+}
+
+/* Hardened anti-selection helper for protected modal */
+.protected-stage {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #06070B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .headline-shimmer,
+  .logo-aura-ring,
+  .logo-aura-ring-outer,
+  .logo-float,
+  .logo-glow-pulse,
+  .ken-burns,
+  .play-ripple::before,
+  .play-ripple::after,
+  .marquee-track,
+  .watermark-drift {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
